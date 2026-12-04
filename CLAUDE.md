@@ -8,7 +8,14 @@
 - 内容: 不動産関連アプリケーション
 - 技術スタック:
   - バックエンド / DB: Supabase(PostgreSQL)
-  - フロントエンド: (未定 — 決まり次第ここに記載する)
+  - フロントエンド: React + Vite(JavaScript)、ルーティングは react-router-dom
+- 構成:
+  - `src/lib/supabaseClient.js` … Supabase クライアント(接続情報は `.env` から読む)
+  - `src/contexts/AuthContext.jsx` … ログイン状態の共有(`useAuth()`)
+  - `src/components/ProtectedRoute.jsx` … 未ログイン時のリダイレクト制御
+  - `src/pages/` … 画面(ログイン / 会員登録 / 物件一覧)
+  - `src/data/properties.js` … 物件のダミーデータ
+- コード内のコメントは日本語で書く。
 - GitHub: https://github.com/nqk16466-sketch/realestate222-app (public)
 
 ## Supabase
@@ -26,15 +33,15 @@
 
 ## 開発コマンド
 
-技術スタック確定後に記載する。
+```
+npm install       # 依存関係のインストール
+npm run dev       # 開発サーバー起動(http://localhost:5173)
+npm run build     # 本番用ビルド(dist/ に出力)
+npm run preview   # ビルド結果の確認
+```
 
-```
-# 依存関係のインストール
-# 開発サーバー起動
-# テスト実行
-# Lint / フォーマット
-# ビルド
-```
+- 初回は `.env.example` をコピーして `.env` を作り、Supabase の URL と Publishable key を設定する。
+- テスト・Lint はまだ未導入。
 
 ## Git 運用ルール
 
