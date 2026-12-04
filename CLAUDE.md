@@ -6,7 +6,20 @@
 
 - プロジェクト名: realestate222-app
 - 内容: 不動産関連アプリケーション
-- 技術スタック: (未定 — 決まり次第ここに記載する)
+- 技術スタック:
+  - バックエンド / DB: Supabase(PostgreSQL)
+  - フロントエンド: (未定 — 決まり次第ここに記載する)
+- GitHub: https://github.com/nqk16466-sketch/realestate222-app (public)
+
+## Supabase
+
+- プロジェクト名: realestate222-app(組織「私のプロジェクト」、無料プラン)
+- プロジェクトURL: `https://tbotyhfixhoxywlcekyu.supabase.co`
+- プロジェクト ref: `tbotyhfixhoxywlcekyu`
+- 新しいテーブルは RLS(行レベルセキュリティ)が自動で有効になる設定。テーブルを作るときは必ず RLS ポリシーも定義する。
+- キーの扱い:
+  - 公開キー(publishable / anon)はフロントエンドで使ってよいが、`.env` に置きコードに直書きしない。
+  - **secret / service_role キーとDBパスワードは絶対にコミットしない・フロントエンドで使わない。**
 
 ## 開発コマンド
 
