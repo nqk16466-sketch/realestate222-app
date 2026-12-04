@@ -17,6 +17,9 @@
 - プロジェクトURL: `https://tbotyhfixhoxywlcekyu.supabase.co`
 - プロジェクト ref: `tbotyhfixhoxywlcekyu`
 - 新しいテーブルは RLS(行レベルセキュリティ)が自動で有効になる設定。テーブルを作るときは必ず RLS ポリシーも定義する。
+- 認証: メールプロバイダー(メールアドレス + パスワード)を有効化済み。
+  - ⚠️ **開発中のため「メールアドレスの確認(Confirm email)」を一時的にオフにしている(2026-12-05〜)。**
+    **本番公開前に必ずオンに戻すこと**(Authentication → Sign In / Providers → 「メールアドレスを確認してください」)。
 - キーの扱い:
   - 公開キー(publishable / anon)はフロントエンドで使ってよいが、`.env` に置きコードに直書きしない。
   - **secret / service_role キーとDBパスワードは絶対にコミットしない・フロントエンドで使わない。**
