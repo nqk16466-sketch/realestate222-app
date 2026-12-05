@@ -187,3 +187,85 @@ button {
   font-size: 0.9rem;
   color: #616e7c;
 }
+
+/* ===== 物件の登録・編集(CRUD) ===== */
+.content-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.content-header h2 {
+  margin: 0;
+}
+
+.muted {
+  color: #616e7c;
+}
+
+.form-card {
+  margin-bottom: 16px;
+  max-width: 480px;
+}
+
+.property-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.property-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 0.9rem;
+}
+
+.property-form input {
+  padding: 8px;
+  border: 1px solid #cbd2d9;
+  border-radius: 4px;
+  font-size: 1rem;
+}
+
+.form-actions,
+.card-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.card-actions {
+  margin-top: 16px;
+}
+
+.primary-button,
+.secondary-button,
+.danger-button {
+  padding: 6px 14px;
+  border-radius: 4px;
+  font-size: 0.9rem;
+}
+
+.primary-button {
+  border: none;
+  background: #1a7f5a;
+  color: #fff;
+}
+
+.secondary-button {
+  border: 1px solid #cbd2d9;
+  background: #fff;
+}
+
+.danger-button {
+  border: 1px solid #e0a3a3;
+  background: #fff;
+  color: #c62828;
+}
+
+.primary-button:disabled,
+.secondary-button:disabled {
+  opacity: 0.6;
+  cursor: default;
+}

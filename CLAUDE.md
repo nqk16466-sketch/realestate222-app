@@ -14,7 +14,9 @@
   - `src/contexts/AuthContext.jsx` … ログイン状態の共有(`useAuth()`)
   - `src/components/ProtectedRoute.jsx` … 未ログイン時のリダイレクト制御
   - `src/pages/` … 画面(ログイン / 会員登録 / 物件一覧)
-  - `src/data/properties.js` … 物件のダミーデータ
+  - `src/lib/propertiesApi.js` … 物件テーブルの CRUD 関数
+  - `src/components/PropertyForm.jsx` … 物件の登録・編集フォーム(共通)
+  - `supabase/migrations/` … DB のテーブル定義・RLS ポリシー(SQL)。DB を変更するときは新しい SQL ファイルを追加し、Supabase の SQL Editor で実行する
 - コード内のコメントは日本語で書く。
 - GitHub: https://github.com/nqk16466-sketch/realestate222-app (public)
 
