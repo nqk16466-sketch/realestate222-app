@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { useAuth } from '../contexts/AuthContext'
+import GitHubLoginButton from '../components/GitHubLoginButton'
 
 // ログイン画面
 export default function LoginPage() {
@@ -62,6 +63,8 @@ export default function LoginPage() {
         <button type="submit" disabled={submitting}>
           {submitting ? 'ログイン中...' : 'ログイン'}
         </button>
+
+        <GitHubLoginButton />
 
         <p className="switch-link">
           アカウントをお持ちでない方は <Link to="/signup">会員登録</Link>
