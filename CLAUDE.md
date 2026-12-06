@@ -29,8 +29,8 @@
 - 認証: メールプロバイダー(メールアドレス + パスワード)と GitHub プロバイダーを有効化済み。
   - GitHub ログインは GitHub の OAuth App「realestate222-app」を使用(コールバック: `https://tbotyhfixhoxywlcekyu.supabase.co/auth/v1/callback`)。Client secret は Supabase にのみ保存し、リポジトリには置かない。
   - URL Configuration: Site URL = `https://realestate222-app.vercel.app`、Redirect URLs = `https://realestate222-app.vercel.app/**` と `http://localhost:5176/**`。ローカルのポートや公開URLが変わったら Redirect URLs も追加すること。
-  - ⚠️ **開発中のため「メールアドレスの確認(Confirm email)」を一時的にオフにしている(2026-12-05〜)。**
-    **本番公開前に必ずオンに戻すこと**(Authentication → Sign In / Providers → 「メールアドレスを確認してください」)。
+  - 「メールアドレスの確認(Confirm email)」はオン(2026-12-05〜06 の開発中のみ一時オフにしていたが、2026-12-06 にオンへ戻し済み)。
+    メールで会員登録したユーザーは、確認メールのリンクを開くまでログインできない。テスト時は Gmail の `+` 付きアドレスなど、受信できるアドレスを使う。
 - キーの扱い:
   - 公開キー(publishable / anon)はフロントエンドで使ってよいが、`.env` に置きコードに直書きしない。
   - **secret / service_role キーとDBパスワードは絶対にコミットしない・フロントエンドで使わない。**
