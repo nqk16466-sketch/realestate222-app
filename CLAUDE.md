@@ -26,18 +26,27 @@
 - プロジェクトURL: `https://tbotyhfixhoxywlcekyu.supabase.co`
 - プロジェクト ref: `tbotyhfixhoxywlcekyu`
 - 新しいテーブルは RLS(行レベルセキュリティ)が自動で有効になる設定。テーブルを作るときは必ず RLS ポリシーも定義する。
-- 認証: メールプロバイダー(メールアドレス + パスワード)を有効化済み。
+- 認証: メールプロバイダー(メールアドレス + パスワード)と GitHub プロバイダーを有効化済み。
+  - GitHub ログインは GitHub の OAuth App「realestate222-app」を使用(コールバック: `https://tbotyhfixhoxywlcekyu.supabase.co/auth/v1/callback`)。Client secret は Supabase にのみ保存し、リポジトリには置かない。
+  - URL Configuration: Site URL = `https://realestate222-app.vercel.app`、Redirect URLs = `https://realestate222-app.vercel.app/**` と `http://localhost:5176/**`。ローカルのポートや公開URLが変わったら Redirect URLs も追加すること。
   - ⚠️ **開発中のため「メールアドレスの確認(Confirm email)」を一時的にオフにしている(2026-12-05〜)。**
     **本番公開前に必ずオンに戻すこと**(Authentication → Sign In / Providers → 「メールアドレスを確認してください」)。
 - キーの扱い:
   - 公開キー(publishable / anon)はフロントエンドで使ってよいが、`.env` に置きコードに直書きしない。
   - **secret / service_role キーとDBパスワードは絶対にコミットしない・フロントエンドで使わない。**
 
+## デプロイ(Vercel)
+
+- 公開URL: https://realestate222-app.vercel.app (Vercel チーム「nagaken」、Hobby プラン)
+- GitHub と連携済み。**`main` にプッシュすると自動で本番デプロイされる。**
+- 環境変数 `VITE_SUPABASE_URL` / `VITE_SUPABASE_PUBLISHABLE_KEY` を Vercel 側に「設定(Config)」として登録済み。変更したら再デプロイが必要。
+- `vercel.json` で全パスを `index.html` に rewrite している(SPA のため。消すと再読み込みで 404 になる)。
+
 ## 開発コマンド
 
 ```
 npm install       # 依存関係のインストール
-npm run dev       # 開発サーバー起動(http://localhost:5173)
+npm run dev       # 開発サーバー起動(通常 http://localhost:5173。使用中なら 5174 以降。現在の環境では 5176)
 npm run build     # 本番用ビルド(dist/ に出力)
 npm run preview   # ビルド結果の確認
 ```
