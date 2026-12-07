@@ -26,8 +26,8 @@
 - プロジェクトURL: `https://tbotyhfixhoxywlcekyu.supabase.co`
 - プロジェクト ref: `tbotyhfixhoxywlcekyu`
 - 新しいテーブルは RLS(行レベルセキュリティ)が自動で有効になる設定。テーブルを作るときは必ず RLS ポリシーも定義する。
-- 認証: メールプロバイダー(メールアドレス + パスワード)と GitHub プロバイダーを有効化済み。
-  - GitHub ログインは GitHub の OAuth App「realestate222-app」を使用(コールバック: `https://tbotyhfixhoxywlcekyu.supabase.co/auth/v1/callback`)。Client secret は Supabase にのみ保存し、リポジトリには置かない。
+- 認証: メールアドレス + パスワードのみ。
+  - GitHub ログインは 2026-12-06 に一度実装したが、2026-12-07 に廃止(ボタンを削除し、Supabase の GitHub プロバイダーも無効化)。ユーザーの指示なく復活させないこと。
   - URL Configuration: Site URL = `https://realestate222-app.vercel.app`、Redirect URLs = `https://realestate222-app.vercel.app/**` と `http://localhost:5176/**`。ローカルのポートや公開URLが変わったら Redirect URLs も追加すること。
   - 「メールアドレスの確認(Confirm email)」はオン(2026-12-05〜06 の開発中のみ一時オフにしていたが、2026-12-06 にオンへ戻し済み)。
     メールで会員登録したユーザーは、確認メールのリンクを開くまでログインできない。テスト時は Gmail の `+` 付きアドレスなど、受信できるアドレスを使う。

@@ -34,13 +34,6 @@ export function AuthProvider({ children }) {
     signUp: (email, password) => supabase.auth.signUp({ email, password }),
     // ログイン
     signIn: (email, password) => supabase.auth.signInWithPassword({ email, password }),
-    // GitHub アカウントでログイン(GitHub の画面へ移動し、認証後に物件一覧へ戻ってくる)
-    // ※ 戻り先の URL は Supabase の「URL Configuration → Redirect URLs」に登録が必要
-    signInWithGitHub: () =>
-      supabase.auth.signInWithOAuth({
-        provider: 'github',
-        options: { redirectTo: `${window.location.origin}/properties` },
-      }),
     // ログアウト
     signOut: () => supabase.auth.signOut(),
   }
